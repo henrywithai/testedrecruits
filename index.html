@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech.Care Patient Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <div class="brand-name">Tech.Care</div>
+            <div class="brand-subtitle">Patient Dashboard</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-heading">Patients</div>
+          <div class="patient-list" id="patientList" aria-label="Patient list"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Patient Overview</div>
+            <h1 id="patientName">Loading...</h1>
+          </div>
+          <div class="status-pill" id="patientStatus">Live API Data</div>
+        </header>
+
+        <section class="dashboard">
+          <section class="content">
+            <div class="hero-card">
+              <div class="hero-main">
+                <img id="patientPhoto" class="patient-photo" alt="Patient profile photo" />
+                <div>
+                  <div class="patient-meta">
+                    <span id="patientAge"></span>
+                    <span id="patientGender"></span>
+                    <span id="patientDob"></span>
+                  </div>
+                  <h2 id="patientTitle">Jessica Taylor</h2>
+                  <div class="contact-grid">
+                    <div><span>Phone</span><strong id="patientPhone"></strong></div>
+                    <div><span>Emergency</span><strong id="patientEmergency"></strong></div>
+                    <div><span>Insurance</span><strong id="patientInsurance"></strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="chart-card">
+              <div class="card-header">
+                <h3>Diagnosis History</h3>
+                <div class="legend">
+                  <span><i class="dot systolic"></i>Systolic</span>
+                  <span><i class="dot diastolic"></i>Diastolic</span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="bpChart"></canvas>
+              </div>
+            </section>
+
+            <section class="lower-grid">
+              <article class="panel">
+                <h3>Diagnostic List</h3>
+                <div id="diagnosticList" class="diagnostic-list"></div>
+              </article>
+
+              <article class="panel">
+                <h3>Lab Results</h3>
+                <div id="labResults" class="lab-results"></div>
+              </article>
+            </section>
+          </section>
+
+          <aside class="profile-column">
+            <section class="profile-card">
+              <img id="profilePhoto" class="profile-photo" alt="Jessica Taylor" />
+              <h3 id="profileName">Jessica Taylor</h3>
+              <div class="profile-details">
+                <div><span>Date of Birth</span><strong id="profileDob"></strong></div>
+                <div><span>Gender</span><strong id="profileGender"></strong></div>
+                <div><span>Contact</span><strong id="profilePhone"></strong></div>
+                <div><span>Emergency</span><strong id="profileEmergency"></strong></div>
+                <div><span>Insurance</span><strong id="profileInsurance"></strong></div>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
